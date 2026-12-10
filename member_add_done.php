@@ -14,6 +14,15 @@ $name= htmlspecialchars($name);
 $email= htmlspecialchars($email);
 $password= htmlspecialchars($password);
 $address= htmlspecialchars($address);
+
+$dbh=new PDO('sqlite:kadai.db');
+$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,name TEXT,password TEXT,email TEXT,address TEXT)');
+$sql='INSERT INTO member(name,password,email,address)VALUES("'.$name.'","'.$password.'","'.$email.'","'.$address.'")';
+$stmt=$dbh->prepare($sql);
+$stmt->execute();
+$dbh=null;
+
 print '下記の内容で登録しました。<br>';
 print '<br>';
 print '氏名：';
